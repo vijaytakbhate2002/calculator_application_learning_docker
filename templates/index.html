@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator-card">
+        <h2>Calculator</h2>
+        <form method="POST" action="/calculate">
+            <input type="text" name="num1" class="calc-input" placeholder="First number" required>
+            <input type="text" name="num2" class="calc-input" placeholder="Second number" required>
+            <div class="button-row">
+                <button type="submit" name="operation" value="add" class="calc-btn">+</button>
+                <button type="submit" name="operation" value="subtract" class="calc-btn">−</button>
+                <button type="submit" name="operation" value="multiply" class="calc-btn">×</button>
+                <button type="submit" name="operation" value="divide" class="calc-btn">÷</button>
+            </div>
+        </form>
+        {% if result is defined %}
+            <div class="result">
+                <strong>Result:</strong> {{ result }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
